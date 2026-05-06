@@ -1,0 +1,102 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 36 13% 97%;
+    --foreground: 222 47% 9%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 9%;
+    --primary: 222 47% 9%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 210 14% 95%;
+    --secondary-foreground: 222 47% 9%;
+    --muted: 210 14% 95%;
+    --muted-foreground: 215 16% 48%;
+    --accent: 210 14% 95%;
+    --accent-foreground: 222 47% 9%;
+    --border: 214 28% 90%;
+    --input: 214 28% 90%;
+    --ring: 222 47% 9%;
+    --radius: 8px;
+  }
+}
+
+@layer base {
+  * { @apply border-border; }
+
+  body {
+    @apply bg-background text-foreground antialiased overflow-x-hidden;
+    background-color: #FAFAF8;
+    font-family: var(--font-jakarta), 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  h1, h2, h3 {
+    font-family: var(--font-syne), 'Syne', sans-serif;
+    letter-spacing: -0.03em;
+  }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: #F4F4F2; }
+::-webkit-scrollbar-thumb { background: #D1D5DB; border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: #9CA3AF; }
+
+/* Selection */
+::selection {
+  background: #FEF3C7;
+  color: #78350F;
+}
+
+@layer utilities {
+  .section-padding { @apply py-32 px-4; }
+  .container-xl { @apply max-w-7xl mx-auto; }
+
+  .section-label {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #D97706;
+    font-family: var(--font-jakarta), 'Plus Jakarta Sans', sans-serif;
+  }
+
+  .font-display {
+    font-family: var(--font-syne), 'Syne', sans-serif;
+  }
+
+  /* Lifted card shadow */
+  .card-lift {
+    transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+  }
+  .card-lift:hover {
+    transform: translateY(-4px);
+    box-shadow:
+      0 0 0 1px rgba(0,0,0,0.04),
+      0 4px 8px rgba(0,0,0,0.04),
+      0 12px 28px rgba(0,0,0,0.08);
+    border-color: #C9D0DA !important;
+  }
+}
+
+/* Terminal cursor */
+@keyframes cursor-blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+
+.type-cursor {
+  display: inline-block;
+  width: 6px;
+  height: 1em;
+  background: #D97706;
+  margin-left: 2px;
+  vertical-align: text-bottom;
+  animation: cursor-blink 1s step-end infinite;
+  border-radius: 1px;
+}
