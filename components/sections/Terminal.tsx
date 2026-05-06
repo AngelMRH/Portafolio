@@ -63,11 +63,14 @@ export function Terminal() {
   const [cmdHistory, setCmdHistory] = useState<string[]>([])
   const [histIdx, setHistIdx] = useState(-1)
   const [busy, setBusy] = useState(false)
-  const inputRef = useRef<HTMLInputElement>(null)
-  const bottomRef = useRef<HTMLDivElement>(null)
+  const inputRef    = useRef<HTMLInputElement>(null)
+  const bottomRef   = useRef<HTMLDivElement>(null)
+  const scrollRef   = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
-    bottomRef.current?.scrollIntoView({ behavior: 'smooth' })
+    if (scrollRef.current) {
+      scrollRef.current.scrollTop = scrollRef.current.scrollHeight
+    }
   }, [lines])
 
   const updateLine = useCallback((id: number, text: string, type?: LineType) => {
@@ -193,6 +196,7 @@ export function Terminal() {
 
             {/* Terminal body */}
             <div
+              ref={scrollRef}
               className="font-mono text-xs md:text-sm min-h-[360px] max-h-[460px] overflow-y-auto p-5 space-y-1"
               style={{ background: '#0F172A', cursor: 'text' }}
               onClick={() => inputRef.current?.focus()}
@@ -261,7 +265,6 @@ export function Terminal() {
                   style={{ color: '#E2E8F0', caretColor: '#94A3B8' }}
                   spellCheck={false}
                   autoComplete="off"
-                  autoFocus
                 />
                 {!busy && <span className="type-cursor w-[6px] h-[1em]" />}
               </div>
